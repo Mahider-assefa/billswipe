@@ -1,0 +1,29 @@
+# Real credentials - never commit
+config.php
+.env
+
+# Runtime data
+storage/uploads/*
+storage/sessions/*
+storage/*.sqlite
+!storage/**/.gitkeep
+
+# Database dumps with real data
+Database.sql
+*.sql.bak
+
+# Logs and backups
+*.log
+error_log
+*.zip
+*.bak
+
+# Dependencies
+vendor/
+node_modules/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
