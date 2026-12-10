@@ -1,0 +1,40 @@
+# BillSwipe: Apache rules. Works in the site root or in a sub folder.
+Options -Indexes
+DirectoryIndex index.php
+
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Never serve private folders or config
+  RewriteRule ^(src|storage)(/|$) - [F,L]
+  RewriteRule ^config\.php$ - [F,L]
+  # Everything that is not a real file goes to the app
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "(^config\.php$|\.sqlite$|\.md$|\.log$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# The service worker must always be re-checked
+<FilesMatch "^sw\.js$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>
